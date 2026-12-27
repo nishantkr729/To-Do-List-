@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TaskFlow — To-Do & Notes</title>
+<title>TaskFlow — To-Do & Notes</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight/index.css">
 <style>
 :root{--a:#6366f1;--b:#ec4899;--c:#8b5cf6;--ink:#1e293b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -57,6 +57,56 @@ input,select,textarea{padding:10px;border-radius:10px;border:1px solid #cbd5e1;w
 .sheet .row{margin-bottom:10px}
 #notifPanel{display:none;margin-top:8px;font-size:13px}
 @media(min-width:640px){.stats{grid-template-columns:repeat(5,1fr)}.stat,.stat:nth-child(4),.stat:nth-child(5){grid-column:span 1}.hero{gap:16px}.ring{flex-basis:104px;width:104px;height:104px}.ring span{width:78px;height:78px;font-size:19px}}
+
+/* ===== v17 design system: the year-as-a-model language, whole app ===== */
+:root{--a:#111111;--b:#d30d0c;--c:#111111;--ink:#000000;--ink2:#666666;--ink3:#a6a6a6;--line:rgba(0,0,0,.09);--card:rgba(255,255,255,.74);--coral:#d30d0c;--out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.5,.5,1)}
+body{font-family:"Inter Tight Variable","Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.01em;color:var(--ink);background:#f2f2f2;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(70% 60% at 50% 58%,#fff,rgba(255,255,255,0) 70%);pointer-events:none;z-index:0}
+#stars,.nebula{display:none!important}
+.wrap{max-width:1180px;padding:20px 20px 110px}
+.glass{background:var(--card);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 0 #fff inset,0 12px 34px rgba(0,0,0,.06);padding:16px;margin-bottom:12px}
+.glass h3{letter-spacing:-.03em}
+.btn{border:1px solid var(--line);padding:9px 16px;border-radius:12px;font-weight:600;background:rgba(255,255,255,.85);transition:transform .16s var(--out)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:#111;color:#fff;border-color:#111}
+.pills button{background:rgba(255,255,255,.8);border:1px solid var(--line);font-weight:600}
+.pills button.active{background:#111;color:#fff}
+.task{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(0,0,0,.04)}
+.task .tt{font-weight:650;letter-spacing:-.01em}
+.task.pending{background:rgba(255,255,255,.9);border-left:4px solid #f2c20a;box-shadow:none}
+.task.ongoing{border-left:4px solid #3aa8ee}
+.task.aborted{background:rgba(255,241,242,.8);border-left:4px solid var(--coral)}
+.badge{background:#f0f0f0;color:#444}
+.stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:14px}
+.stat b{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.ring{background:conic-gradient(#111 calc(var(--p)*1%),#e5e5e5 0)}
+input,select,textarea{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.9)}
+input:focus,select:focus,textarea:focus{outline:2px solid #111;outline-offset:1px}
+.fab{background:#111;box-shadow:0 12px 28px rgba(0,0,0,.28);transition:transform .2s var(--spring)}
+.fab:active{transform:scale(.92)}
+.fab2{background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.bottomnav{background:rgba(255,255,255,.8);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.10)}
+.bottomnav button{font-weight:600;color:var(--ink2)}
+.bottomnav button.active{background:#111;color:#fff}
+.moonbar,#yearCountdown,#ticker,#achTicker{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 0 #fff inset,0 8px 24px rgba(0,0,0,.05)!important;backdrop-filter:blur(18px) saturate(1.2)}
+#todayLine{color:var(--ink)!important;text-shadow:none!important;letter-spacing:-.02em}
+.sheet{border-radius:24px 24px 0 0}
+.in{opacity:0;transform:translateY(10px);animation:ymIn .7s var(--out) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes ymIn{to{opacity:1;transform:none}}
+.cap{font-size:11px;color:var(--ink2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hm-pill{cursor:pointer;background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:19px;padding:7px 14px;margin-bottom:7px;position:relative;transition:transform .22s var(--out)}
+.hm-pill:hover{transform:translateY(-2px)}
+.hm-num{background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:13px 16px 12px;box-shadow:0 1px 0 #fff inset,0 12px 34px rgba(0,0,0,.06);cursor:pointer}
+.seg{display:flex;background:rgba(0,0,0,.06);border-radius:12px;padding:3px}
+.seg button{flex:1;height:32px;border:0;border-radius:9px;font-weight:600;color:var(--ink2);background:transparent;cursor:pointer}
+.seg button.on{background:#111;color:#fff}
+.hm-step{display:grid;justify-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink2);min-width:64px;max-width:110px;text-align:center;background:none;border:0;cursor:pointer;font-family:inherit}
+.hm-step .ic{width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(0,0,0,.14);background:#fff;display:grid;place-items:center;font-size:18px;transition:transform .4s var(--spring),background .25s,color .25s}
+.hm-step.on{color:var(--ink)}
+.hm-step.on .ic{color:#fff;transform:translateY(-3px)}
+.hm-step:active .ic{transform:scale(.93)}
+@media(max-width:900px){.hm-top{grid-template-columns:1fr!important}.hm-hub{order:-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body data-theme="lavender">
@@ -83,7 +133,7 @@ input,select,textarea{padding:10px;border-radius:10px;border:1px solid #cbd5e1;w
 <div style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:10px"><div style="font-weight:900;margin-bottom:4px">🔄 Sync across devices</div><div id="syncStatus" style="font-size:12px;color:#64748b;font-weight:700;margin-bottom:6px">Local only (this device)</div><button class="btn" id="syncBtn" style="width:100%;text-align:left;background:#eef2ff" onclick="syncButton()">Sign in with Google to Sync</button><div style="font-size:11px;color:#94a3b8;margin-top:4px">Sign in with the SAME Google account on phone & laptop — tasks then update everywhere automatically.</div></div>
 </div></div></div>
 
-<section id="view-home">
+<section id="view-home"><div id="homeModel"></div>
 <div class="moonbar"><div id="moonIcon" style="font-size:30px;line-height:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.75))">🌔</div><div style="flex:1"><b id="moonName">Moon Phase</b><br><small id="moonMeta"></small></div><div style="text-align:right"><b id="moonIllum"></b><br><small>illuminated</small></div></div>
 <div id="yearCountdown" style="display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(120deg,rgba(15,23,42,.85),rgba(99,102,241,.85));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:7px 12px;margin-bottom:10px;font-weight:900;font-size:14.5px;box-shadow:0 5px 16px rgba(15,23,42,.2)">⏳ Counting days…</div>
 <div id="ticker" title="Tap for next" style="display:none;background:linear-gradient(120deg,rgba(99,102,241,.9),rgba(14,165,183,.9));backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:8px 12px;margin-bottom:10px;box-shadow:0 6px 18px rgba(79,70,229,.25);cursor:pointer"><div style="font-size:10px;letter-spacing:1.5px;opacity:.85;font-weight:800">✦ MY FUTURE PLANS — SWIPE ↔</div><div id="tickerInner" style="transition:opacity .45s ease;line-height:1.45;font-weight:700;font-size:14.5px;margin-top:2px;text-align:center"></div></div>
@@ -183,7 +233,7 @@ function rangeDates(){if(customDay)return{date:customDay};const now=new Date();n
 function inRange(t){const r=rangeDates(); if(r.date)return t.date===r.date; if(r.from)return t.date>=r.from&&t.date<=r.to; if(r.ym)return t.date.startsWith(r.ym); return true}
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');customDay=null;range=b.dataset.range;shown=10;includeYesterday=false;render()});
 function rangeName(){if(customDay)return 'Viewing — '+fmt(customDay);const r=rangeDates(); if(range==='today')return "Today — "+fmt(r.date); if(range==='yesterday')return "Yesterday — "+fmt(r.date); if(range==='tomorrow')return "Tomorrow — "+fmt(r.date)+" (plan ahead)"; if(range==='week')return "This Week — "+fmt(r.from)+" to "+fmt(r.to); if(range==='month')return "This Month — "+parseD(r.ym+'-01').toLocaleString('en',{month:'long',year:'numeric'}); return "Total — All time"}
-function showView(v){['home','notes','focus','monthly','plans','year','routines','achievements','insights'].forEach(x=>{const s=$('view-'+x);if(s)s.style.display=x===v?'':'none';const n=$('nav-'+x);if(n)n.classList.toggle('active',x===v)});window.scrollTo({top:0,behavior:'smooth'});if(v==='year')renderYear()}
+function showView(v){['home','notes','focus','monthly','plans','year','routines','achievements','insights'].forEach(x=>{const s=$('view-'+x);if(s)s.style.display=x===v?'':'none';const n=$('nav-'+x);if(n)n.classList.toggle('active',x===v)});window.scrollTo({top:0,behavior:'smooth'});if(v==='year')renderYear();if(v==='home')renderHomeModel(true)}
 function toggleMenu(keep){const m=$('menuPanel');m.style.display=(keep||m.style.display==='block')?'none':'block'}
 function toggleNotifs(){const p=$('notifPanel');p.style.display=p.style.display==='block'?'none':'block';p.innerHTML=notifs.length?'<b>🔔 Notifications</b>'+notifs.slice().reverse().map(n=>'<div>• '+n+'</div>').join(''):'<b>🔔 No notifications yet</b>'}
 
@@ -220,7 +270,7 @@ function renderTickerAndExtra(){
 }
 let customDay=null, abortOpenId=null;
 function viewDate(ds){customDay=ds;includeYesterday=false;document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.remove('active'));render();window.scrollTo({top:0,behavior:'smooth'});showToast('Showing '+fmt(ds)+' — tap a day pill to go back')}
-function render(){
+function render(){try{renderHomeModel()}catch(e){}
  normalizeTasks();
  $('todayLine').textContent='Today is '+fmt(localISO(new Date()));
  const yc=$('yearCountdown');if(yc){const nowY=new Date();nowY.setHours(0,0,0,0);const endY=new Date(nowY.getFullYear(),11,31);const dlY=Math.round((endY-nowY)/86400000);yc.textContent=dlY>0?('⏳ '+dlY+' day'+(dlY===1?'':'s')+' left in '+nowY.getFullYear()+' — make them count'):('⏳ Last day of '+nowY.getFullYear()+' — finish strong!')}
@@ -482,7 +532,7 @@ ymInit3D(scores,yr);
 let ymThree=null,ymScene=null;
 async function ymLoadThree(){if(ymThree)return ymThree;ymThree=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');return ymThree}
 function ymDoneSets(yr){const jan1=new Date(yr,0,1);const sets={};tasks.filter(t=>t.status==='Done').forEach(t=>{const d=new Date(t.date+'T00:00:00');const idx=Math.round((d-jan1)/86400000);if(idx<0||idx>365)return;const gi=ymGoalOf(t);if(gi<0)return;(sets[idx]=sets[idx]||new Set()).add(gi)});return sets}
-async function ymInit3D(scores,yr){const gl=$('ymGl'),rg=$('ymRings');if(!gl)return;let THREE;try{THREE=await ymLoadThree()}catch(e){gl.outerHTML='<p style="color:#64748b;font-size:13px">3D needs internet for the three.js library — reconnect and reopen this page.</p>';return}
+async function ymInit3D(scores,yr,glId,rgId,tipId){const gl=$(glId||'ymGl'),rg=$(rgId||'ymRings');if(!gl)return;let THREE;try{THREE=await ymLoadThree()}catch(e){gl.outerHTML='<p style="color:#64748b;font-size:13px">3D needs internet for the three.js library — reconnect and reopen this page.</p>';return}
 if(ymScene&&ymScene.stop)ymScene.stop();
 const ym=yearModel,jan1=new Date(yr,0,1),now=new Date();
 const N=((yr%4===0&&yr%100!==0)||yr%400===0)?366:365;
@@ -574,7 +624,7 @@ const ray=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),
 const dayAt=e=>{const rc=gl.getBoundingClientRect();ndc.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);
 ray.setFromCamera(ndc,cam);if(!ray.ray.intersectPlane(ground,hit)||Math.abs(hit.z)>D/2+3)return -1;
 const d=Math.floor((hit.x/W+.5)*N);return d>=0&&d<N?d:-1};
-const tip=$('ymTip');let drag=null;
+const tip=$(tipId||'ymTip');let drag=null;
 const fmtD=d=>{const dt=new Date(jan1);dt.setDate(jan1.getDate()+d);return dt.getDate()+' '+dt.toLocaleString('en',{month:'short'})};
 gl.addEventListener('pointermove',e=>{parT=e.clientX/innerWidth-.5;const d=dayAt(e);
 if(drag&&drag.live){if(d>TODAY){selB=d;paint()}return}
@@ -602,6 +652,46 @@ par+=((calm?0:parT)-par)*Math.min(1,16/1000*3);
 frame();r.render(sc,cam);ringsDraw(now/1000);requestAnimationFrame(loop)}
 requestAnimationFrame(loop)}
 
+// ===== v17 home hero: the model, first thing you see =====
+let hmSig='';
+function renderHomeModel(force){const w=$('homeModel');if(!w)return;const ym=yearModel;const now=new Date();const yr=now.getFullYear();
+const scores=ym.goals.map((g,i)=>ymScore(i));const avg=Math.round(scores.reduce((a,b)=>a+b,0)/8);const weakest=scores.indexOf(Math.min(...scores));
+const todayS=localISO(now);const todayTasks=tasks.filter(t=>t.date===todayS&&t.status!=='Aborted');
+const sig=scores.join(',')+'|'+todayTasks.map(t=>t.id+t.status).join(',')+'|'+ym.mode+'|'+ym.word+'|'+todayS;
+if(!force&&sig===hmSig)return;hmSig=sig;
+const jan1=new Date(yr,0,1);const gone=Math.max(0,Math.floor((now-jan1)/86400000));
+const finish=(ym.finish&&ym.finish.startsWith(yr+'-'))?new Date(ym.finish+'T00:00:00'):new Date(yr,11,31);
+const toFinish=Math.max(0,Math.ceil((finish-now)/86400000));
+const totalDays=Math.max(1,Math.round((finish-jan1)/86400000));const elapsed=Math.min(totalDays,gone);
+const pill=i=>{const g=ym.goals[i];return '<div class="hm-pill" onclick="showView(\'year\')"><div style="display:flex;justify-content:space-between;align-items:center"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+g.color+'"></span> <b>'+escHtml(g.name)+'</b></span><b style="color:var(--ink2)">'+scores[i]+'%</b></div><div style="height:3px;background:rgba(0,0,0,.07);border-radius:99px;margin-top:5px"><div style="height:3px;width:'+scores[i]+'%;background:'+g.color+';border-radius:99px"></div></div>'+(i===weakest?'<span style="position:absolute;right:10px;top:-9px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px">Needs you</span>':'')+'</div>'};
+const numCard=(n,i)=>{const pace=n.target*(elapsed/totalDays);const pct=n.target?Math.min(100,n.current/n.target*100):0;const pacePct=Math.min(100,elapsed/totalDays*100);const diff=n.current-pace;
+return '<div class="hm-num" onclick="showView(\'year\')"><span class="cap">'+escHtml(n.label)+'</span><div style="font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.15">'+Number(n.current).toLocaleString('en-IN')+'</div><div style="position:relative;height:3px;background:rgba(0,0,0,.08);border-radius:2px;margin:8px 0 6px"><div style="height:3px;width:'+pct+'%;background:#111;border-radius:2px"></div><div style="position:absolute;left:'+pacePct+'%;top:-4px;width:2px;height:11px;background:var(--coral)"></div></div><small style="color:var(--ink2)">of '+Number(n.target).toLocaleString('en-IN')+' · '+(diff>=0?Math.round(diff).toLocaleString('en-IN')+' ahead of pace':Math.round(-diff).toLocaleString('en-IN')+' behind pace')+'</small></div>'};
+const lock=ym.mode==='lockin';
+const tmr=new Date(now);tmr.setDate(now.getDate()+1);const tmrS=localISO(tmr);
+const stepTasks=tasks.filter(t=>(t.date===todayS||(lock&&t.date===tmrS))&&t.status!=='Aborted').slice(0,6);
+const doneToday=todayTasks.filter(t=>t.status==='Done').length;
+let h='<div class="hm-top" style="display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(280px,1fr);gap:20px;align-items:start">';
+h+='<div class="in"><div style="font-size:19px;letter-spacing:-.04em">My year</div><div style="font-size:clamp(64px,8vw,116px);font-weight:800;line-height:.85;letter-spacing:-.055em;margin:6px 0 0 -5px">'+yr+'</div><p style="color:var(--ink2);margin:10px 0 0;max-width:30ch">The model rises where the work went in. <b style="color:var(--ink)">'+doneToday+' of '+todayTasks.length+' done today.</b></p></div>';
+h+='<div class="hm-hub in" style="--i:1;display:grid;grid-template-columns:auto auto auto;gap:0 8px;align-items:center"><div style="width:170px">'+[0,1,2,3].map(pill).join('')+'</div>';
+h+='<div style="position:relative;width:min(220px,36vw);aspect-ratio:1"><canvas id="homeRings" style="width:100%;height:100%;display:block"></canvas><div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none"><div style="font-size:32px;font-weight:800;letter-spacing:-.05em;line-height:1">'+avg+'%</div><div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)">'+escHtml(ym.word)+'</div></div></div>';
+h+='<div style="width:170px">'+[4,5,6,7].map(pill).join('')+'</div></div>';
+h+='<div class="in" style="--i:2;display:grid;grid-template-columns:1fr 1fr;gap:10px">'+ym.numbers.map(numCard).join('');
+h+='<div class="hm-num" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;cursor:default"><div><b style="font-size:22px;font-weight:800;letter-spacing:-.04em">'+gone+'</b> <span style="color:var(--ink2)">days gone,</span> <b style="font-size:22px;font-weight:800;letter-spacing:-.04em">'+toFinish+'</b> <span style="color:var(--ink2)">to the finish</span></div><div style="text-align:right;font-weight:700;font-size:12px">'+finish.getDate()+' '+finish.toLocaleString('en',{month:'short'})+'<span class="cap" style="display:block">Finish</span></div></div></div></div>';
+h+='<div class="in" style="--i:3;position:relative;margin-top:6px"><canvas id="homeGl" style="width:100%;height:320px;display:block;touch-action:pan-y"></canvas><div id="homeTip" style="position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.10);opacity:0;transition:opacity .12s"></div></div>';
+h+='<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);font-weight:600;border-top:1px solid var(--line);padding-top:6px"><span>January</span><span>March</span><span>May</span><span>July</span><span>September</span><span>November</span></div>';
+const nextBar=(ym.bars||[]).filter(b=>b.a>gone).sort((a,b)=>a.a-b.a)[0];
+h+='<div class="in" style="--i:4;display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr) auto;gap:12px;margin:12px 0;align-items:stretch" id="hmBot">';
+h+='<div class="glass" style="margin:0;display:grid;align-content:center;gap:4px"><span class="cap">Next up</span><b style="font-size:21px;font-weight:750;letter-spacing:-.04em;line-height:1.1">'+(nextBar?escHtml(nextBar.l)+' in '+(nextBar.a-gone)+' days.':(todayTasks.length-doneToday)+' tasks left today.')+'</b><span style="font-size:12px;color:var(--ink2)">'+(lock?'You are in lock-in. Tomorrow is already in play.':'Drag across future days on the model to block a trip or lock-in.')+'</span></div>';
+h+='<div class="glass" style="margin:0"><span class="cap">'+(lock?'Lock-in targets, ':'Today\'s steps, ')+now.getDate()+' '+now.toLocaleString('en',{month:'short'})+'</span><div style="display:flex;gap:clamp(6px,2vw,26px);margin-top:10px;overflow-x:auto;padding-bottom:2px">';
+if(!stepTasks.length)h+='<span style="color:var(--ink2);font-size:13px">No tasks today yet — quick-add below and they become today\'s steps.</span>';
+stepTasks.forEach(t=>{const gi=ymGoalOf(t);const col=gi>=0?ym.goals[gi].color:'#a6a6a6';const done=t.status==='Done';
+h+='<button class="hm-step'+(done?' on':'')+'" onclick="ymToggleStep(\''+t.id+'\');hmSig=\'\';renderHomeModel()"><span class="ic" style="'+(done?'background:'+col+';border-color:'+col:'border-color:'+col)+'">'+(done?'✓':'○')+'</span><span>'+escHtml(t.title.length>26?t.title.slice(0,26)+'…':t.title)+'</span></button>'});
+h+='</div></div>';
+h+='<div style="display:grid;gap:8px;align-content:center"><div class="seg"><button class="'+(!lock?'on':'')+'" onclick="ymSetMode(\'normal\');hmSig=\'\';renderHomeModel(true)">Normal</button><button class="'+(lock?'on':'')+'" onclick="ymSetMode(\'lockin\');hmSig=\'\';renderHomeModel(true)">Lock-in</button></div><button class="btn" onclick="showView(\'year\')">Set up the 64 grid</button></div></div>';
+w.innerHTML=h;
+ymInit3D(scores,yr,'homeGl','homeRings','homeTip')}
+
+renderHomeModel(true);
 initSync();
 render();
 setTimeout(maybeRoutinePopup,900);
