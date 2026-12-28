@@ -729,12 +729,18 @@ const _vis={2026:'a005587'}[_now.getUTCFullYear()];
 moonImg.crossOrigin='anonymous';
 moonImg.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=365;const x=c.getContext('2d');
 x.drawImage(moonImg,0,0,365,365);const d=x.getImageData(0,0,365,365),px=d.data;
-for(let i=0;i<px.length;i+=4){const lum=(px[i]+px[i+1]+px[i+2])/3;px[i+3]=Math.max(0,Math.min(255,(lum-14)*7))}
+for(let y=0;y<365;y++)for(let xx=0;xx<365;xx++){const i=(y*365+xx)*4;const lum=(px[i]+px[i+1]+px[i+2])/3;
+const dist=Math.hypot(xx-182,y-182);const disc=Math.max(0,Math.min(1,(171-dist)/2.5));
+if(lum<26){px[i]=228;px[i+1]=231;px[i+2]=238} /* earthshine: whole disc, no black */
+px[i+3]=disc*255}
 x.putImageData(d,0,0);moonImg.onload=null;moonImg.src=c.toDataURL()}catch(e){}};
 if(_vis)moonImg.src='https://svs.gsfc.nasa.gov/vis/a000000/a005500/'+_vis+'/frames/730x730_1x1_30p/moon.'+_frame+'.jpg';
 moonImg.onerror=()=>{moonImg.style.display='none';moonGrp.visible=true};
 moonImg.style.cssText='position:absolute;width:74px;height:74px;border-radius:50%;object-fit:cover;transform:translate(-50%,-50%);filter:contrast(1.06) brightness(1.05);pointer-events:none;z-index:3';
-marksEl.appendChild(moonImg);moonGrp.visible=false;window.__moonImg=moonImg}
+marksEl.appendChild(moonImg);moonGrp.visible=false;window.__moonImg=moonImg;
+moonLabel.style.transition='opacity .8s';let _lt=setTimeout(()=>moonLabel.style.opacity=0,4000);
+moonImg.style.pointerEvents='auto';moonImg.style.cursor='pointer';
+moonImg.onclick=()=>{moonLabel.style.opacity=1;clearTimeout(_lt);_lt=setTimeout(()=>moonLabel.style.opacity=0,4000)}}
 function moonPos(){const d=new Date();const hr=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;let t;
 if(hr>=6&&hr<18)t=(hr-6)/12;              /* morning Jan -> evening Dec */
 else if(hr>=18||hr<4)t=1;                  /* stays near December all night */
@@ -745,7 +751,7 @@ const w=gl.clientWidth,h=gl.clientHeight;const lx=(0.06+t*0.88)*w;
 const ly=(w<560?52:72)-Math.sin(Math.min(1,Math.max(0,t))*Math.PI)*(w<560?12:18);
 if(window.__moonImg){const sz=w<560?54:74;window.__moonImg.style.width=sz+'px';window.__moonImg.style.height=sz+'px';
 window.__moonImg.style.left=lx+'px';window.__moonImg.style.top=ly+'px'}
-if(moonLabel){moonLabel.style.left=lx+'px';moonLabel.style.top=(ly+(w<560?34:44))+'px';moonLabel.style.opacity=1}}
+if(moonLabel){moonLabel.style.left=lx+'px';moonLabel.style.top=(ly+(w<560?34:44))+'px'}}
 /* camera + parallax + lock-in focus */
 const lockMode=ym.mode==='lockin';
 const view={cx:lockMode?X((lockA+lockB)/2):0,span:lockMode?W*.45:W/1.02,dt:lockMode?6:0};
