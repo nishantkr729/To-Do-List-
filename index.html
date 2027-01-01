@@ -295,6 +295,7 @@ function defaultYear(){return{word:'Rise',finish:'2027-10-31',lockStart:'2027-09
 goals:[['JJHM','jjhm,supaul,pond,soakpit,acs,rwh,plantation'],['OmniS','omnis,anjali,creator,outreach'],['VANA','vana,crochet,aagaj'],['Health','meditation,gym,walk,yoga,protein,sleep,health'],['Learning','course,analytics,stats,learn,read,study'],['Money','earn,money,asset,invest,saving,lakh'],['Family','family,mummy,papa,home'],['Content','video,youtube,reel,content,edit,posting']].map((g,i)=>({name:g[0],kw:g[1],color:YEAR_COLORS[i],steps:Array(8).fill('')})),
 numbers:[{label:'Monthly earning ₹',current:0,target:1600000},{label:'Assets ₹',current:0,target:50000000}],bars:[]}}
 let yearModel;try{yearModel=JSON.parse(localStorage.getItem('taskflow_year')||'null')||defaultYear()}catch(e){yearModel=defaultYear()}
+(function(){const cy=new Date().getFullYear();['finish','lockStart','lockEnd'].forEach(k=>{const v=yearModel[k];if(v&&+v.slice(0,4)<cy)yearModel[k]=cy+v.slice(4)});if(yearModel.mode==='lockin'&&new Date()<new Date(yearModel.lockStart))yearModel.mode='normal'})();
 if(!yearModel.goals||yearModel.goals.length!==8)yearModel=defaultYear();
 // v13 migration: Abort and Need A Extra Day no longer exist — those tasks are simply not-done tasks
 tasks=tasks.map(t=>/extra day/i.test(t.status||'')?{...t,status:'Pending'}:/^abort$/i.test((t.status||'').trim())?{...t,status:'Aborted',abortReason:t.abortReason||'didnt'}:t);
@@ -587,7 +588,11 @@ function ymEditFinish(){const v=prompt('Finish date (YYYY-MM-DD):',yearModel.fin
 function ymEditGoal(i){const g=yearModel.goals[i];const n=prompt('Goal '+(i+1)+' name:',g.name);if(n===null)return;if(n.trim())g.name=n.trim();const k=prompt('Words that link your real tasks to "'+g.name+'" (comma separated). Task title or Assigned By containing any of these counts:',g.kw);if(k!==null)g.kw=k;save();renderYear()}
 function ymEditStep(i,j){const v=prompt(yearModel.goals[i].name+' — Step '+(j+1)+' of 8:',yearModel.goals[i].steps[j]||'');if(v!==null){yearModel.goals[i].steps[j]=v.trim();save();renderYear()}}
 function ymEditNumber(i){const n=yearModel.numbers[i];const l=prompt('Tracked number label:',n.label);if(l===null)return;if(l.trim())n.label=l.trim();const c=prompt('Current value:',n.current);if(c!==null&&c!==''&&!isNaN(+c))n.current=+c;const t=prompt('Target by finish date:',n.target);if(t!==null&&t!==''&&!isNaN(+t))n.target=+t;save();renderYear()}
-function ymSetMode(m){yearModel.mode=m;save();renderYear()}
+function ymSetMode(m){yearModel.mode=m;save();renderYear();if(typeof renderHomeModel==='function'){hmSig='';renderHomeModel(true)}}
+function ymEditLock(){const a=prompt('Lock-in starts (YYYY-MM-DD):',yearModel.lockStart);if(a===null)return;const b=prompt('Lock-in ends / finish (YYYY-MM-DD):',yearModel.lockEnd);if(b===null)return;
+if(/^\d{4}-\d{2}-\d{2}$/.test(a.trim()))yearModel.lockStart=a.trim();
+if(/^\d{4}-\d{2}-\d{2}$/.test(b.trim())){yearModel.lockEnd=b.trim();yearModel.finish=b.trim()}
+save();renderYear();hmSig='';renderHomeModel(true)}
 function ymToggleStep(id){const t=tasks.find(x=>x.id===id);if(!t)return;setStatus(id,t.status==='Done'?'Pending':'Done');renderYear()}
 function renderYear(){const w=$('yearBody');if(!w)return;const ym=yearModel;const now=new Date();const yr=now.getFullYear();
 const finish=(ym.finish&&ym.finish.startsWith(yr+'-'))?new Date(ym.finish+'T00:00:00'):new Date(yr,11,31);const finishS=finish.toISOString().slice(0,10);const jan1=new Date(yr,0,1);const todayS=now.toISOString().slice(0,10);
@@ -861,7 +866,7 @@ if(!stepTasks.length)h+='<span style="color:var(--ink2);font-size:13px">No tasks
 stepTasks.forEach(t=>{const gi=ymGoalOf(t);const col=gi>=0?ym.goals[gi].color:'#a6a6a6';const done=t.status==='Done';
 h+='<button class="hm-step'+(done?' on':'')+'" onclick="hmStepTap(this,\''+t.id+'\','+gi+')"><span class="ic" style="'+(done?'background:'+col+';border-color:'+col:'border-color:'+col)+'">'+(done?'✓':'○')+'</span><span>'+escHtml(t.title.length>26?t.title.slice(0,26)+'…':t.title)+'</span></button>'});
 h+='</div></div>';
-h+='<div style="display:grid;gap:8px;align-content:center"><div class="seg"><button class="'+(!lock?'on':'')+'" onclick="ymSetMode(\'normal\');hmSig=\'\';renderHomeModel(true)">Normal</button><button class="'+(lock?'on':'')+'" onclick="ymSetMode(\'lockin\');hmSig=\'\';renderHomeModel(true)">Lock-in</button></div><button class="btn" onclick="showView(\'year\')">Set up the 64 grid</button></div></div>';
+h+='<div style="display:grid;gap:8px;align-content:center"><div class="seg"><button class="'+(!lock?'on':'')+'" onclick="ymSetMode(\'normal\');hmSig=\'\';renderHomeModel(true)">Normal</button><button class="'+(lock?'on':'')+'" onclick="ymSetMode(\'lockin\');hmSig=\'\';renderHomeModel(true)">Lock-in</button></div><button class="btn" onclick="ymEditLock()">🔒 Lock-in: '+yearModel.lockStart.slice(5)+' → '+yearModel.lockEnd.slice(5)+' ✎</button><button class="btn" onclick="showView(\'year\')">Set up the 64 grid</button></div></div>';
 const holder=$('hmHolder');['rangeGlass','extraBox','ticker','achTicker'].forEach(id=>{const el=$(id);if(el&&holder)holder.appendChild(el)});
 w.innerHTML=h;
 [['hmPanelSlot','rangeGlass'],['hmExtraSlot','extraBox'],['hmPlansSlot','ticker'],['hmAchSlot','achTicker']].forEach(([slot,id])=>{const sl=$(slot),el=$(id);if(sl&&el)sl.appendChild(el)});
