@@ -206,6 +206,7 @@ h1,h2,h3,p,div{overflow-wrap:break-word}
 <button class="btn" style="width:100%;text-align:left;background:#f1f5f9;margin-bottom:6px" onclick="showView('monthly');toggleMenu(true)">🗓 Monthly Tasks</button>
 <button class="btn" style="width:100%;text-align:left;background:#f1f5f9;margin-bottom:6px" onclick="showView('plans');toggleMenu(true)">🌟 Future Plans</button>
 <button class="btn" style="width:100%;text-align:left;background:#fef3c7;margin-bottom:6px" onclick="showView('year');toggleMenu(true)">🏔 Year Model + 64 Grid</button>
+<button class="btn" style="width:100%;text-align:left;background:#e0e7ff;margin-bottom:6px" onclick="showView('archive');toggleMenu(true)">🗄 2026 Archive — last year, saved</button>
 <button class="btn" style="width:100%;text-align:left;background:#f1f5f9;margin-bottom:6px" onclick="showView('routines');toggleMenu(true)">🔁 Routines (Daily / Weekly / Monthly)</button>
 <button class="btn" style="width:100%;text-align:left;background:#f1f5f9;margin-bottom:6px" onclick="togglePlansStrip();toggleMenu(true)">👁 Hide Plans + Achievements (5 min): <span id="plansStripState">Shown</span></button>
 <button class="btn" style="width:100%;text-align:left;background:#dcfce7;margin-bottom:6px" onclick="toggleMenu(true);connectCalendar(true)"><span id="calMenuText">📅 Connect Calendar</span></button>
@@ -252,6 +253,7 @@ h1,h2,h3,p,div{overflow-wrap:break-word}
 <section id="view-achievements" style="display:none"><div class="glass"><h3 style="margin-top:0">🏆 My Achievements</h3><p style="color:#64748b;font-size:13px;margin-top:-6px">Your personal record of wins — big and small. Write them here and come back whenever you need proof of what you have already achieved.</p><div id="achSummary" style="background:linear-gradient(120deg,#fef3c7,#fde68a);border:1px solid #fbbf24;border-radius:12px;padding:10px 12px;font-weight:900;margin-bottom:12px">🏆 0 achievements saved</div><div style="display:flex;gap:6px;flex-wrap:wrap"><input id="achTitle" placeholder="What did you achieve?" style="flex:2;min-width:210px"><input id="achDate" type="date" title="Achievement date" style="flex:1;min-width:145px"></div><textarea id="achNote" rows="3" placeholder="What happened? What did you do? Why does this matter to you?" style="margin-top:6px"></textarea><button class="btn" style="margin-top:8px;background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff;font-weight:900" onclick="addAchievement()">+ Save Achievement</button><div id="achievementsList" style="margin-top:14px"></div></div></section>
 
 <section id="view-year" style="display:none"><div class="glass"><h3 style="margin-top:0">🏔 Year Model</h3><p style="color:#64748b;font-size:13px;margin-top:-6px">Your year as a model — but built from your <b>real tasks</b>, not ticks you claim. Do the work, the day rises. Score = days with real Done work in the last 28 days (85% consistency = 100%).</p><div id="yearBody"></div></div></section>
+<section id="view-archive" style="display:none"><div class="glass"><h3 style="margin-top:0">🗄 2026 Archive</h3><p style="color:#64748b;font-size:13px;margin-top:-6px">Last year, saved exactly as it ended. 2027 starts from 0% — new year, new you.</p><div id="archiveBody"></div></div></section>
 <section id="view-insights" style="display:none"><div class="glass"><h3 style="margin-top:0">📊 Work Done & Abort Measure</h3><p style="color:#64748b;font-size:13px;margin-top:-6px">How much work is done, how much is aborted, and how often tasks are pushed to later. Clubbed = same task grouped together; Every task = each day's task separately.</p><div style="display:flex;gap:6px;margin-bottom:12px"><button class="btn" id="insClubbed" style="flex:1" onclick="setInsightsMode('clubbed')">🧩 Clubbed tasks</button><button class="btn" id="insEvery" style="flex:1" onclick="setInsightsMode('every')">📋 Every task</button></div><div id="insightsBody"></div></div></section>
 
 <section id="view-plans" style="display:none"><div class="glass"><h3 style="margin-top:0">🌟 My Future Plans</h3><p style="color:#64748b;font-size:13px;margin-top:-6px">Write where you see yourself going. These plans appear again and again on your home screen strip — swipe through them daily and stay connected to your future.</p><div style="display:flex;gap:6px"><input id="planText" placeholder="e.g. By December I will..." style="flex:1"><button class="btn primary" onclick="addPlan()">+ Add</button></div><div id="plansList" style="margin-top:10px"></div></div></section>
@@ -313,7 +315,7 @@ function rangeDates(){if(customDay)return{date:customDay};const now=new Date();n
 function inRange(t){const r=rangeDates(); if(r.date)return t.date===r.date; if(r.from)return t.date>=r.from&&t.date<=r.to; if(r.ym)return t.date.startsWith(r.ym); return true}
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rangeSeg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');customDay=null;range=b.dataset.range;shown=10;includeYesterday=false;render()});
 function rangeName(){if(customDay)return 'Viewing — '+fmt(customDay);const r=rangeDates(); if(range==='today')return "Today — "+fmt(r.date); if(range==='yesterday')return "Yesterday — "+fmt(r.date); if(range==='tomorrow')return "Tomorrow — "+fmt(r.date)+" (plan ahead)"; if(range==='week')return "This Week — "+fmt(r.from)+" to "+fmt(r.to); if(range==='month')return "This Month — "+parseD(r.ym+'-01').toLocaleString('en',{month:'long',year:'numeric'}); return "Total — All time"}
-function showView(v){['home','notes','focus','monthly','plans','year','routines','achievements','insights'].forEach(x=>{const s=$('view-'+x);if(s)s.style.display=x===v?'':'none';const n=$('nav-'+x);if(n)n.classList.toggle('active',x===v)});window.scrollTo({top:0,behavior:'smooth'});if(v==='year')renderYear();if(v==='home')renderHomeModel(true)}
+function showView(v){if(v==='archive')renderArchive();['home','notes','focus','monthly','plans','year','routines','achievements','insights','archive'].forEach(x=>{const s=$('view-'+x);if(s)s.style.display=x===v?'':'none';const n=$('nav-'+x);if(n)n.classList.toggle('active',x===v)});window.scrollTo({top:0,behavior:'smooth'});if(v==='year')renderYear();if(v==='home')renderHomeModel(true)}
 function toggleMenu(keep){const m=$('menuPanel');m.style.display=(keep||m.style.display==='block')?'none':'block'}
 function toggleNotifs(){const p=$('notifPanel');p.style.display=p.style.display==='block'?'none':'block';p.innerHTML=notifs.length?'<b>🔔 Notifications</b>'+notifs.slice().reverse().map(n=>'<div>• '+n+'</div>').join(''):'<b>🔔 No notifications yet</b>'}
 
@@ -559,9 +561,27 @@ function syncButton(){if(!FIREBASE_CONFIG){alert('Sync is being set up — pleas
 $('ticker').addEventListener('click',()=>{if(briefMsgs.length>1){briefIdx=(briefIdx+1)%briefMsgs.length;showBrief()}});
 $('achTicker').addEventListener('click',()=>{if(achMsgs.length>1){achIdx=(achIdx+1)%achMsgs.length;showAch()}});
 let _tx=null;$('ticker').addEventListener('touchstart',e=>{_tx=e.changedTouches[0].clientX},{passive:true});$('ticker').addEventListener('touchend',e=>{if(_tx===null||briefMsgs.length<2)return;const dx=e.changedTouches[0].clientX-_tx;if(Math.abs(dx)>40){briefIdx=(briefIdx+(dx<0?1:-1)+briefMsgs.length)%briefMsgs.length;showBrief()} _tx=null},{passive:true});
+
+function renderArchive(){const el=$('archiveBody');if(!el)return;const Y=2026;
+const done26=tasks.filter(t=>t.status==='Done'&&t.date&&t.date.startsWith(Y+'-'));
+const dec=new Set();for(let d=0;d<28;d++){const dt=new Date(Y,11,31-d);dec.add(localISO(dt))}
+let h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0">';
+h+='<div style="background:#111827;color:#fff;border-radius:16px;padding:16px"><div style="font-size:34px;font-weight:800">'+done26.length+'</div><div style="opacity:.8;font-size:12px">tasks done in 2026</div></div>';
+const scores=yearModel.goals.map((g,i)=>{const hit=new Set(done26.filter(t=>dec.has(t.date)&&ymGoalOf(t)===i).map(t=>t.date));
+return Math.min(100,Math.round(hit.size/(28*0.85)*100))});
+h+='<div style="background:#fef3c7;border-radius:16px;padding:16px"><div style="font-size:34px;font-weight:800">'+Math.round(scores.reduce((a,b)=>a+b,0)/8)+'%</div><div style="opacity:.75;font-size:12px">'+escHtml(yearModel.word||'Rise')+' — final centre, 31 Dec 2026</div></div></div>';
+h+='<div style="display:grid;gap:8px">'+yearModel.goals.map((g,i)=>{
+const mine=done26.filter(t=>ymGoalOf(t)===i);const days=new Set(mine.map(t=>t.date)).size;
+return '<div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px">'
++'<span style="width:14px;height:14px;border-radius:50%;background:'+g.color+';flex:none"></span>'
++'<b style="flex:1">'+escHtml(g.name)+'</b><span style="color:#64748b;font-size:13px">'+mine.length+' done · '+days+' active days</span>'
++'<b style="font-size:20px">'+scores[i]+'%</b></div>'}).join('')+'</div>';
+h+='<p style="color:#64748b;font-size:12px;margin-top:12px">Final % = active days in the last 28 days of 2026 ÷ 23.8, same formula as the live model. Your 2026 tasks themselves stay in the list and calendar — nothing was deleted.</p>';
+el.innerHTML=h}
+
 // ===== Year Model + 64 Grid (v15): top-down view derived from real bottom-up tasks =====
 function ymGoalOf(t){const hay=((t.title||'')+' '+(t.assignedBy||'')).toLowerCase();for(let i=0;i<8;i++){const kws=(yearModel.goals[i].kw||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);if(kws.some(k=>hay.includes(k)))return i}return -1}
-function ymScore(i){const days=new Set();const now=new Date();for(let d=0;d<28;d++){const dt=new Date(now);dt.setDate(now.getDate()-d);days.add(dt.toISOString().slice(0,10))}const hit=new Set(tasks.filter(t=>t.status==='Done'&&days.has(t.date)&&ymGoalOf(t)===i).map(t=>t.date));return Math.min(100,Math.round(hit.size/(28*0.85)*100))}
+function ymScore(i){const days=new Set();const now=new Date();const jan1=now.getFullYear()+'-01-01';for(let d=0;d<28;d++){const dt=new Date(now);dt.setDate(now.getDate()-d);const iso=localISO(dt);if(iso>=jan1)days.add(iso)}const hit=new Set(tasks.filter(t=>t.status==='Done'&&days.has(t.date)&&ymGoalOf(t)===i).map(t=>t.date));return Math.min(100,Math.round(hit.size/(28*0.85)*100))}
 function ymEditWord(){const v=prompt('Your one word for the year:',yearModel.word);if(v&&v.trim()){yearModel.word=v.trim();save();renderYear()}}
 function ymEditFinish(){const v=prompt('Finish date (YYYY-MM-DD):',yearModel.finish);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v.trim())){yearModel.finish=v.trim();save();renderYear()}}
 function ymEditGoal(i){const g=yearModel.goals[i];const n=prompt('Goal '+(i+1)+' name:',g.name);if(n===null)return;if(n.trim())g.name=n.trim();const k=prompt('Words that link your real tasks to "'+g.name+'" (comma separated). Task title or Assigned By containing any of these counts:',g.kw);if(k!==null)g.kw=k;save();renderYear()}
@@ -725,7 +745,7 @@ moonLabel.innerHTML='<span style="background:rgba(17,24,39,.88);color:#fff;borde
 const moonImg=document.createElement('img');moonImg.alt='Moon today';
 const _now=new Date(),_jan1=Date.UTC(_now.getUTCFullYear(),0,1);
 const _frame=String(Math.floor((_now.getTime()-_jan1)/3600000)+1).padStart(4,'0');
-const _vis={2026:'a005587'}[_now.getUTCFullYear()];
+const _vis={2026:'a005500/a005587',2027:'a005600/a005691'}[_now.getUTCFullYear()];
 moonImg.crossOrigin='anonymous';
 moonImg.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=365;const x=c.getContext('2d');
 x.drawImage(moonImg,0,0,365,365);const d=x.getImageData(0,0,365,365),px=d.data;
@@ -734,7 +754,7 @@ const dist=Math.hypot(xx-182,y-182);const disc=Math.max(0,Math.min(1,(171-dist)/
 if(lum<26){px[i]=228;px[i+1]=231;px[i+2]=238} /* earthshine: whole disc, no black */
 px[i+3]=disc*255}
 x.putImageData(d,0,0);moonImg.onload=null;moonImg.src=c.toDataURL()}catch(e){}};
-if(_vis)moonImg.src='https://svs.gsfc.nasa.gov/vis/a000000/a005500/'+_vis+'/frames/730x730_1x1_30p/moon.'+_frame+'.jpg';
+if(_vis)moonImg.src='https://svs.gsfc.nasa.gov/vis/a000000/'+_vis+'/frames/730x730_1x1_30p/moon.'+_frame+'.jpg';
 moonImg.onerror=()=>{moonImg.style.display='none';moonGrp.visible=true};
 moonImg.style.cssText='position:absolute;width:74px;height:74px;border-radius:50%;object-fit:cover;transform:translate(-50%,-50%);filter:contrast(1.06) brightness(1.05);pointer-events:none;z-index:3';
 marksEl.appendChild(moonImg);moonGrp.visible=false;window.__moonImg=moonImg;
